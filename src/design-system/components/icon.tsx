@@ -42,6 +42,7 @@ export const icons = {
   bolt: { ios: 'bolt.fill', android: 'bolt', web: 'bolt' },
   message: { ios: 'bubble.left.fill', android: 'chat_bubble', web: 'chat_bubble' },
   photo: { ios: 'photo.fill', android: 'image', web: 'image' },
+  more: { ios: 'ellipsis', android: 'more_horiz', web: 'more_horiz' },
 } as const satisfies Record<string, SymbolViewProps['name']>;
 
 export type IconName = keyof typeof icons;

@@ -7,6 +7,7 @@ import { fastConfetti } from './fast-confetti';
 import { giftedCharts } from './gifted-charts';
 import { maskedView } from './masked-view';
 import { picker } from './picker';
+import { pickers } from './pickers';
 import { pressto } from './pressto';
 import { reactNativeGraph } from './react-native-graph';
 import { reactNativeMaps } from './react-native-maps';
@@ -41,6 +42,7 @@ export const libraries: readonly LibraryDefinition[] = [
   giftedCharts,
   animatedGlow,
   swirl,
+  pickers,
 ];
 
 export const categories: readonly string[] = Array.from(new Set(libraries.map((l) => l.category)));

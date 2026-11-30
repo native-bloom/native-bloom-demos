@@ -15,6 +15,7 @@ import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 're
 import {
   KeyboardAvoidingView,
   KeyboardAwareScrollView,
+  KeyboardController,
   KeyboardStickyView,
 } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -37,10 +38,22 @@ export type DemoStageProps = {
   scroll?: boolean;
   /**
    * Keep inputs and the footer above the keyboard (text input demos), using
-   * react-native-keyboard-controller.
+   * react-native-keyboard-controller. A tap on empty stage space closes the keyboard.
    */
   avoidKeyboard?: boolean;
   style?: StyleProp<ViewStyle>;
+};
+
+/**
+ * A tap on the stage itself (not on a control) closes the keyboard. Controls claim their own
+ * touches first, so only taps on empty space reach the stage. Scrolling stages get the same
+ * from `keyboardShouldPersistTaps="handled"`.
+ */
+const dismissOnTap = {
+  onStartShouldSetResponder: () => true,
+  onResponderRelease: () => {
+    void KeyboardController.dismiss();
+  },
 };
 
 export function DemoStage({
@@ -63,6 +76,9 @@ export function DemoStage({
     !bleed && styles.padded,
     { paddingTop: topInset + (align === 'top' || scroll ? spacing.sm : 0) },
     !footer && { paddingBottom: insets.bottom + spacing.lg },
+    // Above the keyboard the body may get less room than its content: let it shrink so
+    // children with `flexShrink` (a list in a card) can give up height and scroll.
+    avoidKeyboard && !scroll && styles.shrink,
     style,
   ];
 
@@ -86,7 +102,9 @@ export function DemoStage({
       <ScrollView {...scrollProps}>{children}</ScrollView>
     )
   ) : (
-    <View style={bodyStyle}>{children}</View>
+    <View style={bodyStyle} {...(avoidKeyboard ? dismissOnTap : null)}>
+      {children}
+    </View>
   );
 
   const footerView = footer ? (
@@ -213,6 +231,7 @@ export function StageHint({ children }: { children: string }) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   body: { flexGrow: 1, gap: spacing.xl },
+  shrink: { flexShrink: 1 },
   center: { justifyContent: 'center' },
   top: { justifyContent: 'flex-start' },
   padded: { paddingHorizontal: spacing.lg },

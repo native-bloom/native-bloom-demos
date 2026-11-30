@@ -177,6 +177,16 @@ Checklist per demo:
   layouts import those components (or `useReanimatedKeyboardAnimation`) from
   `react-native-keyboard-controller`. Never use React Native's `KeyboardAvoidingView` or
   Reanimated's `useAnimatedKeyboard`: both under-measure the iOS 26 keyboard.
+  Every demo that can show a keyboard needs it, not only text fields: wheels with
+  tap-to-type, typed time / number boxes, search fields inside a component. A non-scrolling
+  `avoidKeyboard` stage closes the keyboard on a tap on empty stage space and lets its body
+  shrink: give a list or card that should yield height `flexShrink: 1`, and wrap a horizontal
+  ScrollView (chips) in a plain `View` so it keeps its height. A `footer` rides on the
+  keyboard, so don't put controls there that cover the focused field (move them into the
+  content). Verify with the software keyboard on screen: once Argent's `keyboard` or `paste`
+  tool has typed, iOS treats a hardware keyboard as attached and stops showing it; reset with
+  `run_on_device simctl spawn defaults write com.apple.keyboard.preferences
+  HardwareKeyboardLastSeen -bool NO`, then tap the field again.
 - **Platform-specific demos:** set `platforms: ['ios']` when a demo only makes sense on one
   platform. Say why in the header comment.
 - **React Compiler is on:** mutate Reanimated shared values with `.set()` / `.get()`, never `.value =`.
@@ -369,3 +379,23 @@ Checklist per demo:
   views around it, so the half that turns away disappears behind them (a diagonal cut through the
   card, the header title vanishing). Wrap the rotated view in a parent with `overflow: 'hidden'`
   (and padding for the tilt), which flattens it first, and keep shadows off the rotated view.
+- **@elik56a/react-native-pickers (1.0.0):** pure JavaScript, no peers, no rebuild; follows
+  `useColorScheme()` and needs no provider (`PickersProvider` only for app-wide tokens or one design
+  everywhere). Sheets are RN `Modal`s, so they need no host. Pass `darkTheme` whenever a `theme`
+  changes surfaces: without it the light overrides are laid over the dark theme too. On iOS, a
+  multi-day `Timeline` header collapses to a sliver; give the `dayHeader` slot
+  `{ alignItems: 'stretch', height: 44 }` (see `timeline.tsx`). `SelectList` and `SelectPicker`'s
+  list are FlatLists: keep `SelectList` out of a scrolling `DemoStage` or React Native warns about
+  nested lists. `EmojiPicker` data runs to Emoji 18, which iOS 26.5 can't draw (empty boxes): set
+  `maxEmojiVersion={17}` (on `EmojiPickerField` too). Don't `disabled` an `OtpField` while checking
+  a code; it blurs and the keyboard closes. `OtpField` and the large `AmountField` type into a
+  fully transparent input, which iOS never routes taps to: once the keyboard is closed, tapping
+  the boxes or the amount doesn't reopen it. Wrap them in a `Pressable` that changes their `key`
+  and pass `autoFocus` (see `otp-field.tsx`). Sheets avoid the keyboard by lifting the whole
+  sheet: a searchable sheet at the default 80% height (country, language, time zone, currency,
+  a long `SelectPicker`) pushes its search field off the top. Pass
+  `sheet={{ sheetProps: { height: 0.5 } }}`. Numbers and times follow the device locale (the simulator writes `$1 250` and
+  24-hour times), and Hermes ignores `currencyDisplay: 'narrowSymbol'`: use `getCurrency(code).symbol`.
+  Late in a month, calendars with `minDate={today}` open on a month of crossed-out days; open them a
+  week ahead with `initialMonth`. A `TimeRangePickerField` with no value opens its sheet at the
+  current minute while the wheels show the nearest `minuteInterval` step.
