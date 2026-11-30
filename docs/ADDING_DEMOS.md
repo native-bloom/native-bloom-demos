@@ -357,3 +357,15 @@ Checklist per demo:
   otherwise change `key` to restart it. `isVisible={false}` unmounts the canvas at once (no fade
   out) and leaves the view without background. In a comet (`coverage` < 1 with a `glowSize` list),
   the last size is the head: end the list with 0 or the head is cut off sharply.
+- **react-native-swirl (0.1.0):** pure JS on Skia + Reanimated, no rebuild needed. `SwirlBackground` is a
+  `View` with the canvas absolutely filling it: give it a size in `style` and round it with
+  `borderRadius` + `overflow: 'hidden'`; `children` render on top. It always mounts
+  `useAnimatedSensor(ROTATION)` (no warning on the simulator), but `useGyro` does nothing there; drive
+  `tilt` from a pan instead. `tilt` and `pointer` are `SharedValue<{ x, y }>`: spring two numeric shared
+  values and copy them in with `useAnimatedReaction`. With white text on top, keep the palette's first two
+  colors mid-tone; a near-white paint washes it out. The raw shader (`getSwirlEffect()`) needs all 28
+  uniforms, built like `swirlUniforms()` in `src/demos/swirl/demos/swirl-text.tsx`.
+  **3D tilt on iOS:** a view rotated with `perspective` + `rotateX/Y` is depth-tested against the flat
+  views around it, so the half that turns away disappears behind them (a diagonal cut through the
+  card, the header title vanishing). Wrap the rotated view in a parent with `overflow: 'hidden'`
+  (and padding for the tilt), which flattens it first, and keep shadows off the rotated view.

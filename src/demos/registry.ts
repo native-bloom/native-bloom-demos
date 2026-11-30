@@ -15,6 +15,7 @@ import { segmentedControl } from './segmented-control';
 import { slider } from './slider';
 import { sonnerNative } from './sonner-native';
 import { sortables } from './sortables';
+import { swirl } from './swirl';
 import { trueSheet } from './true-sheet';
 
 /**
@@ -39,6 +40,7 @@ export const libraries: readonly LibraryDefinition[] = [
   enrichedMarkdown,
   giftedCharts,
   animatedGlow,
+  swirl,
 ];
 
 export const categories: readonly string[] = Array.from(new Set(libraries.map((l) => l.category)));
