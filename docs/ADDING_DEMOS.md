@@ -399,3 +399,13 @@ Checklist per demo:
   Late in a month, calendars with `minDate={today}` open on a month of crossed-out days; open them a
   week ahead with `initialMonth`. A `TimeRangePickerField` with no value opens its sheet at the
   current minute while the wheels show the nearest `minuteInterval` step.
+- **react-native-shader-orbs (0.1.0-alpha.4):** needs `react-native-webgpu` (config plugin + dev
+  build; its Dawn binaries download during the Xcode build). Upstream tests Android only. The
+  shaders are XorDev's, non-commercial with attribution (line in every header). With the React
+  Compiler, keep the `live` object in a ref and read `ref.current` only inside the `live` callback,
+  handlers and effects (`useRef(...).current` during render fails lint).
+- **@mathnotes/mobile-ink (0.3.14): blocked.** Its C++ engine is written against Skia 2.2.12 and
+  edits `SkPath` in place (`moveTo`, `lineTo`, `addRect`, `transform`…). Skia in
+  @shopify/react-native-skia 2.6 removed those methods (paths are immutable; edit through
+  `SkPathBuilder`), so the pod fails to compile: ~130 call sites in 14 files. Not installed until
+  upstream supports Skia 2.6 or a port is agreed.

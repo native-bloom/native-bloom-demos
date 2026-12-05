@@ -13,6 +13,7 @@ import { reactNativeGraph } from './react-native-graph';
 import { reactNativeMaps } from './react-native-maps';
 import { reanimatedColorPicker } from './reanimated-color-picker';
 import { segmentedControl } from './segmented-control';
+import { shaderOrbs } from './shader-orbs';
 import { slider } from './slider';
 import { sonnerNative } from './sonner-native';
 import { sortables } from './sortables';
@@ -43,6 +44,7 @@ export const libraries: readonly LibraryDefinition[] = [
   animatedGlow,
   swirl,
   pickers,
+  shaderOrbs,
 ];
 
 export const categories: readonly string[] = Array.from(new Set(libraries.map((l) => l.category)));
