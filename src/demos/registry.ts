@@ -6,6 +6,7 @@ import { creditCardInput } from './credit-card-input';
 import { datetimepicker } from './datetimepicker';
 import { enrichedMarkdown } from './enriched-markdown';
 import { fastConfetti } from './fast-confetti';
+import { fastShimmer } from './fast-shimmer';
 import { giftedCharts } from './gifted-charts';
 import { maskedView } from './masked-view';
 import { picker } from './picker';
@@ -49,6 +50,7 @@ export const libraries: readonly LibraryDefinition[] = [
   shaderOrbs,
   creditCardInput,
   confirmationCodeField,
+  fastShimmer,
 ];
 
 export const categories: readonly string[] = Array.from(new Set(libraries.map((l) => l.category)));

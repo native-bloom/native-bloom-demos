@@ -433,3 +433,15 @@ Checklist per demo:
   that handler as `setValue` too, or a tap-to-trim skips it. `textContentType="password"` adds the
   iOS Passwords bar above the keyboard; leave it off for PIN demos. `showSoftInputOnFocus={false}`
   hides the system keyboard for an in-app keypad while `isFocused` keeps working.
+- **react-native-fast-shimmer (1.3.5):** pure JavaScript on Reanimated and react-native-svg, no rebuild.
+  A `Shimmer` without a `ShimmerProvider` above it never moves. Make the `Shimmer` the bone (size,
+  corners and grey through its `style`; it clips itself) rather than a child filling a wrapper view:
+  each band is offset by the shimmer's x inside its parent, so wrapped shimmers (always x 0) flash in
+  step while siblings share one sweep. It measures its width once. Band colors must be hex or
+  `'transparent'`: anything else logs "Unsupported color format". The provider's `gradientConfig`
+  overrides every shimmer's own colors and angle. The band is a box with hard sides as wide as the
+  shimmer: a tilted gradient (`gradientStart` / `gradientEnd`) must stay transparent at the box's
+  left and right edges, so keep the tilt gentle (`end: { x: 1, y: 0.25 }`) and pad with transparent
+  stops; corner to corner with three stops shows straight cuts. The default white band glares on
+  dark surfaces; pass a translucent one (`#FFFFFF1F`). `duration` changes don't restart a running
+  provider; remount it with `key`.
