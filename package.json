@@ -34,6 +34,8 @@
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
     "react-native-animated-glow": "^3.2.0",
+    "react-native-confirmation-code-field": "^9.0.1",
+    "react-native-credit-card-input": "^1.0.0",
     "react-native-enriched-markdown": "^1.1.1",
     "react-native-fast-confetti": "^2.0.2",
     "react-native-gesture-handler": "~2.32.0",

@@ -49,6 +49,8 @@ chrome; replace them with the target app's own components and data.
 - One idea per demo, little noise, self-contained code (docs/ADDING_DEMOS.md).
 - `npx expo install <pkg>` for dependencies; native dependencies need `npm run ios`.
 - Keyboard handling: react-native-keyboard-controller only (`KeyboardProvider` is in the root layout).
+- Reanimated is v4: springs default to `mass: 4`, so v3-style `damping` numbers bounce a lot. Use the
+  defaults (`withSpring(v)`, `.springify()`) or `{ dampingRatio, duration }`.
 - Before finishing: `npm run check:demos`, `npm run typecheck`, `npm run lint`, then open each
   changed demo on the simulator with Argent and look at it.
 

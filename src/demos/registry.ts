@@ -1,6 +1,8 @@
 import type { LibraryDefinition, ProviderComponent } from './types';
 import { animatedGlow } from './animated-glow';
 import { bottomSheet } from './bottom-sheet';
+import { confirmationCodeField } from './confirmation-code-field';
+import { creditCardInput } from './credit-card-input';
 import { datetimepicker } from './datetimepicker';
 import { enrichedMarkdown } from './enriched-markdown';
 import { fastConfetti } from './fast-confetti';
@@ -45,6 +47,8 @@ export const libraries: readonly LibraryDefinition[] = [
   swirl,
   pickers,
   shaderOrbs,
+  creditCardInput,
+  confirmationCodeField,
 ];
 
 export const categories: readonly string[] = Array.from(new Set(libraries.map((l) => l.category)));

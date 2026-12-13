@@ -1,0 +1,40 @@
+{
+  "out": "assets/demos/stickers-payment-card-back.jpg",
+  "size": [
+    900,
+    570
+  ],
+  "surface": "dark",
+  "seed": 8,
+  "place": [
+    {
+      "id": "checker",
+      "x": 0.06,
+      "y": 0.78,
+      "scale": 0.95,
+      "rotate": -8
+    },
+    {
+      "id": "skate-or-debug",
+      "x": 0.36,
+      "y": 0.72,
+      "scale": 0.8,
+      "rotate": -6
+    },
+    {
+      "id": "skateboard",
+      "x": 0.62,
+      "y": 0.86,
+      "scale": 0.85,
+      "rotate": 72
+    },
+    {
+      "id": "smiley",
+      "x": 0.9,
+      "y": 0.76,
+      "scale": 0.7,
+      "rotate": 12
+    }
+  ],
+  "count": 0
+}

@@ -91,6 +91,19 @@ export const stickerArt = {
     light: require('@/assets/demos/stickers-tile-duck.jpg') as ImageSourcePropType,
     dark: require('@/assets/demos/stickers-tile-duck-dark.jpg') as ImageSourcePropType,
   },
+  /**
+   * Payment card faces (300×190 at 3×): surf stickers on the front, clear where the number,
+   * name and expiry sit; skate stickers on the back, clear under the stripe and CVC. A card
+   * stays dark in both themes (its text is white), so both entries use the dark surface.
+   */
+  paymentCardFront: {
+    light: require('@/assets/demos/stickers-payment-card-front.jpg') as ImageSourcePropType,
+    dark: require('@/assets/demos/stickers-payment-card-front.jpg') as ImageSourcePropType,
+  },
+  paymentCardBack: {
+    light: require('@/assets/demos/stickers-payment-card-back.jpg') as ImageSourcePropType,
+    dark: require('@/assets/demos/stickers-payment-card-back.jpg') as ImageSourcePropType,
+  },
 };
 
 export type StickerArt = (typeof stickerArt)[keyof typeof stickerArt];

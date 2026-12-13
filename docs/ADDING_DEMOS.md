@@ -190,6 +190,12 @@ Checklist per demo:
 - **Platform-specific demos:** set `platforms: ['ios']` when a demo only makes sense on one
   platform. Say why in the header comment.
 - **React Compiler is on:** mutate Reanimated shared values with `.set()` / `.get()`, never `.value =`.
+- **Reanimated 4 springs are not Reanimated 3 springs.** The defaults are now
+  `mass: 4, stiffness: 900, damping: 120` (a damping ratio of 1, no bounce), not v3's
+  `mass: 1, stiffness: 100, damping: 10`. Passing only `damping` / `stiffness` with v3-sized numbers
+  keeps `mass: 4` and makes a very bouncy spring (`.springify().damping(16)` is a ratio of about
+  0.13). Use the defaults (`withSpring(v)`, `.springify()`), or set `{ dampingRatio, duration }`
+  (`.springify(300).dampingRatio(1)`); only pass `damping` together with `mass` and `stiffness`.
 - **Theme:** the app theme switch calls `Appearance.setColorScheme`, so libraries that read the
   color scheme stay in sync.
 - **sonner-native (0.27):** action buttons do not close the toast; update it by id in `onClick`
@@ -409,3 +415,21 @@ Checklist per demo:
   @shopify/react-native-skia 2.6 removed those methods (paths are immutable; edit through
   `SkPathBuilder`), so the pod fails to compile: ~130 call sites in 14 files. Not installed until
   upstream supports Skia 2.6 or a port is agreed.
+- **react-native-credit-card-input (1.0.0):** pure JavaScript (card-validator and react-native-flip-card,
+  no warnings on React Native 0.86), no rebuild. The inputs are uncontrolled: there is no `value` prop,
+  so a demo can't start filled; type on camera. All text defaults to black: pass `labelStyle` /
+  `inputStyle` colors for dark mode. `LiteCreditCardInput`'s last-four digits ignore `inputStyle` and
+  stay black, which barely shows on dark surfaces. `CreditCardInput` doesn't move focus between fields
+  (the lite input does), and Visa accepts up to 19 digits. `CreditCardView` rounds its view but not
+  `imageFront` / `imageBack`: clip with `style={{ borderRadius: 10, overflow: 'hidden' }}`. Its text is
+  always white at 50%, so card art must be dark. Every card uses the same grey; stacked cards need a
+  shadow to separate. With Argent, the `keyboard` tool types faster than the lite input's automatic
+  focus change and loses the next digits; tap the on-screen keys (or pause and tap the field) instead.
+- **react-native-confirmation-code-field (9.0.1):** pure JavaScript, no rebuild; needs React 19. It
+  draws nothing itself: every look is `renderCell`. Its input sits over the cells at opacity 0.015,
+  so iOS still routes taps to it (unlike the Pickers `OtpField`). Put cell borders and the
+  `getCellOnLayoutHandler(index)` `onLayout` on a View around the Text (single-side borders on Text
+  break on iOS). For `useClearByFocusCell` with extra logic in `onChangeText` (status resets), pass
+  that handler as `setValue` too, or a tap-to-trim skips it. `textContentType="password"` adds the
+  iOS Passwords bar above the keyboard; leave it off for PIN demos. `showSoftInputOnFocus={false}`
+  hides the system keyboard for an in-app keypad while `isFocused` keeps working.

@@ -1,0 +1,40 @@
+{
+  "out": "assets/demos/stickers-payment-card-front.jpg",
+  "size": [
+    900,
+    570
+  ],
+  "surface": "dark",
+  "seed": 5,
+  "place": [
+    {
+      "id": "wave",
+      "x": 0.08,
+      "y": 0.13,
+      "scale": 1.15,
+      "rotate": -10
+    },
+    {
+      "id": "palm-sun",
+      "x": 0.33,
+      "y": 0.2,
+      "scale": 0.8,
+      "rotate": 9
+    },
+    {
+      "id": "surfboard",
+      "x": 0.55,
+      "y": 0.08,
+      "scale": 0.85,
+      "rotate": 32
+    },
+    {
+      "id": "surfs-up",
+      "x": 0.985,
+      "y": 0.6,
+      "scale": 0.7,
+      "rotate": -78
+    }
+  ],
+  "count": 0
+}
