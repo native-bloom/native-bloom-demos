@@ -22,6 +22,7 @@ import { sonnerNative } from './sonner-native';
 import { sortables } from './sortables';
 import { swirl } from './swirl';
 import { trueSheet } from './true-sheet';
+import { treeMultiSelect } from './tree-multi-select';
 
 /**
  * Every library that ships demos. Add new libraries here; the home, library and
@@ -51,6 +52,7 @@ export const libraries: readonly LibraryDefinition[] = [
   creditCardInput,
   confirmationCodeField,
   fastShimmer,
+  treeMultiSelect,
 ];
 
 export const categories: readonly string[] = Array.from(new Set(libraries.map((l) => l.category)));

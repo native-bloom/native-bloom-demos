@@ -445,3 +445,19 @@ Checklist per demo:
   stops; corner to corner with three stops shows straight cuts. The default white band glares on
   dark surfaces; pass a translucent one (`#FFFFFF1F`). `duration` changes don't restart a running
   provider; remount it with `key`.
+- **react-native-tree-multi-select (3.0.7):** JavaScript only; needs `@shopify/flash-list` (2.x) and
+  `@expo/vector-icons` (the arrow and checkbox icons; it falls back to react-native-vector-icons).
+  Give the tree a parent with a fixed height. The default label and caret are hard-coded black:
+  pass `checkBoxViewStyleProps.textProps` (include `numberOfLines`; it replaces the default) and an
+  `ExpandCollapseIconComponent` in the theme color. The built-in checkbox row is memoized on value
+  and text only, so style props apply on mount. Giving `TreeView` a different `data` tree
+  re-initializes it (checks and expansion reset to `preselectedIds` / `preExpandedIds`); after a
+  drag, feed back exactly `moveTreeNode(prev, …)` (it is recognized and skipped), and for undo keep
+  the tree uncontrolled and call `ref.moveNode`. During a drag the overlay floats two rows above the
+  finger (`dragOverlayOffset: -2`) and the drop lands where the overlay is, so with Argent's
+  `gesture-custom` aim the finger about two rows below the target. Clearing a search collapses the
+  tree to its top level. Custom rows ignore `indentationMultiplier` (indent by `level` yourself).
+- **Another project's Metro on port 8081:** the dev build always asks 8081, and saved bundler
+  settings get reset. Start this project's Metro on another port (`npx expo start --port 8090`) and
+  launch with a launch argument, which overrides saved settings:
+  `argent run launch-app --args '{"udid":"…","bundleId":"dev.nativebloom.demos","launchArgs":["-RCT_jsLocation","localhost:8090"]}'`.
